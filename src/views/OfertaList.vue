@@ -1,84 +1,93 @@
 <template>
-  <div class="container mx-auto px-4 lg:px-8 py-8">
-    <!-- Header mejorado -->
-    <div class="mb-8">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+  <div class="container mx-auto px-4 py-12 lg:px-8">
+    <!-- Header TailGrids Style -->
+    <div class="mb-10">
+      <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <div>
-          <p class="text-gray-600">Administra y gestiona todas tus ofertas y licitaciones</p>
+          <h1 class="mb-2 text-3xl font-bold text-dark">Gestión de Ofertas</h1>
+          <p class="text-base text-body-color">Administra y gestiona todas tus ofertas y licitaciones</p>
         </div>
         <div class="flex flex-wrap gap-3">
           <button
             @click="exportarExcel"
             :disabled="isExporting"
-            class="btn-secondary flex items-center space-x-2"
+            class="btn-secondary"
           >
-            <ArrowDownTrayIcon class="h-5 w-5" />
+            <ArrowDownTrayIcon class="mr-2 h-5 w-5" />
             <span>{{ isExporting ? 'Exportando...' : 'Exportar Excel' }}</span>
           </button>
           <router-link
             to="/ofertas/crear"
-            class="btn-primary flex items-center space-x-2"
+            class="btn-primary"
           >
-            <PlusIcon class="h-5 w-5" />
+            <PlusIcon class="mr-2 h-5 w-5" />
             <span>Nueva Oferta</span>
           </router-link>
         </div>
       </div>
 
-      <!-- Estadísticas rápidas -->
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-        <div class="card p-4 bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200">
+      <!-- Estadísticas TailGrids Style -->
+      <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="card p-6">
           <div class="flex items-center justify-between">
             <div>
-              <p class="text-sm font-medium text-blue-600">Total Ofertas</p>
-              <p class="text-2xl font-bold text-blue-900">{{ pagination?.total || 0 }}</p>
+              <p class="text-sm font-medium text-body-color">Total Ofertas</p>
+              <p class="mt-2 text-2xl font-bold text-dark">{{ totalOfertas }}</p>
             </div>
-            <DocumentTextIcon class="h-10 w-10 text-blue-500 opacity-50" />
+            <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
+              <DocumentTextIcon class="h-6 w-6 text-primary" />
+            </div>
           </div>
         </div>
-        <div class="card p-4 bg-gradient-to-br from-green-50 to-green-100 border-green-200">
+        <div class="card p-6">
           <div class="flex items-center justify-between">
             <div>
-              <p class="text-sm font-medium text-green-600">Activas</p>
-              <p class="text-2xl font-bold text-green-900">{{ estadisticas.activas }}</p>
+              <p class="text-sm font-medium text-body-color">Activas</p>
+              <p class="mt-2 text-2xl font-bold text-dark">{{ estadisticas.activas }}</p>
             </div>
-            <CheckCircleIcon class="h-10 w-10 text-green-500 opacity-50" />
+            <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-green-100">
+              <CheckCircleIcon class="h-6 w-6 text-green-600" />
+            </div>
           </div>
         </div>
-        <div class="card p-4 bg-gradient-to-br from-yellow-50 to-yellow-100 border-yellow-200">
+        <div class="card p-6">
           <div class="flex items-center justify-between">
             <div>
-              <p class="text-sm font-medium text-yellow-600">Borradores</p>
-              <p class="text-2xl font-bold text-yellow-900">{{ estadisticas.borradores }}</p>
+              <p class="text-sm font-medium text-body-color">Borradores</p>
+              <p class="mt-2 text-2xl font-bold text-dark">{{ estadisticas.borradores }}</p>
             </div>
-            <PencilSquareIcon class="h-10 w-10 text-yellow-500 opacity-50" />
+            <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-yellow-100">
+              <PencilSquareIcon class="h-6 w-6 text-yellow-600" />
+            </div>
           </div>
         </div>
-        <div class="card p-4 bg-gradient-to-br from-gray-50 to-gray-100 border-gray-200">
+        <div class="card p-6">
           <div class="flex items-center justify-between">
             <div>
-              <p class="text-sm font-medium text-gray-600">Cerradas</p>
-              <p class="text-2xl font-bold text-gray-900">{{ estadisticas.cerradas }}</p>
+              <p class="text-sm font-medium text-body-color">Cerradas</p>
+              <p class="mt-2 text-2xl font-bold text-dark">{{ estadisticas.cerradas }}</p>
             </div>
-            <XCircleIcon class="h-10 w-10 text-gray-500 opacity-50" />
+            <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-gray-2">
+              <XCircleIcon class="h-6 w-6 text-gray-7" />
+            </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Filtros mejorados -->
-    <div class="card mb-6">
+    <!-- Filtros TailGrids Style -->
+    <div class="card mb-8">
       <div class="card-header">
-        <h2 class="text-lg font-semibold text-gray-900 flex items-center space-x-2">
-          <FunnelIcon class="h-5 w-5" />
-          <span>Filtros de Búsqueda</span>
+        <h2 class="flex items-center text-lg font-semibold text-dark">
+          <FunnelIcon class="mr-2 h-5 w-5" />
+          Filtros de Búsqueda
         </h2>
       </div>
       <div class="card-body">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
           <!-- Filtro por estado -->
           <div>
-            <label for="filtro-estado" class="block text-sm font-semibold text-gray-700 mb-2">
+            <label for="filtro-estado" class="mb-2 block text-sm font-semibold text-dark">
               Estado
             </label>
             <select
@@ -97,7 +106,7 @@
 
           <!-- Filtro por fecha de inicio -->
           <div>
-            <label for="filtro-fecha" class="block text-sm font-semibold text-gray-700 mb-2">
+            <label for="filtro-fecha" class="mb-2 block text-sm font-semibold text-dark">
               Fecha de Inicio
             </label>
             <input
@@ -113,9 +122,9 @@
           <div class="flex items-end">
             <button
               @click="limpiarFiltros"
-              class="w-full btn-secondary"
+              class="btn-secondary w-full"
             >
-              <ArrowPathIcon class="h-5 w-5 inline mr-2" />
+              <ArrowPathIcon class="mr-2 inline h-5 w-5" />
               Limpiar Filtros
             </button>
           </div>
@@ -123,19 +132,19 @@
       </div>
     </div>
 
-    <!-- Tabla de ofertas mejorada -->
+    <!-- Tabla de ofertas TailGrids Style -->
     <div class="card overflow-hidden">
       <div v-if="isLoading" class="p-12 text-center">
-        <div class="inline-block animate-spin rounded-full h-12 w-12 border-4 border-blue-600 border-t-transparent"></div>
-        <p class="mt-4 text-gray-600 font-medium">Cargando ofertas...</p>
+        <div class="inline-block h-12 w-12 animate-spin rounded-full border-4 border-primary border-t-transparent"></div>
+        <p class="mt-4 text-base font-medium text-body-color">Cargando ofertas...</p>
       </div>
 
       <div v-else-if="error" class="p-12 text-center">
-        <div class="inline-flex items-center justify-center w-16 h-16 bg-red-100 rounded-full mb-4">
+        <div class="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-red-100">
           <ExclamationTriangleIcon class="h-8 w-8 text-red-600" />
         </div>
-        <h3 class="text-lg font-semibold text-gray-900 mb-2">Error al cargar ofertas</h3>
-        <p class="text-red-600 mb-4">{{ error }}</p>
+        <h3 class="mb-2 text-lg font-semibold text-dark">Error al cargar ofertas</h3>
+        <p class="mb-4 text-red-600">{{ error }}</p>
         <button
           @click="cargarOfertas"
           class="btn-primary"
@@ -145,75 +154,75 @@
       </div>
 
       <div v-else-if="ofertas.length === 0" class="p-12 text-center">
-        <div class="inline-flex items-center justify-center w-16 h-16 bg-gray-100 rounded-full mb-4">
-          <DocumentIcon class="h-8 w-8 text-gray-400" />
+        <div class="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-gray-2">
+          <DocumentIcon class="h-8 w-8 text-gray-5" />
         </div>
-        <h3 class="text-lg font-semibold text-gray-900 mb-2">No se encontraron ofertas</h3>
-        <p class="text-gray-600 mb-4">Intenta ajustar los filtros o crea una nueva oferta</p>
+        <h3 class="mb-2 text-lg font-semibold text-dark">No se encontraron ofertas</h3>
+        <p class="mb-4 text-body-color">Intenta ajustar los filtros o crea una nueva oferta</p>
         <router-link
           to="/ofertas/crear"
-          class="btn-primary inline-flex items-center space-x-2"
+          class="btn-primary inline-flex items-center"
         >
-          <PlusIcon class="h-5 w-5" />
+          <PlusIcon class="mr-2 h-5 w-5" />
           <span>Crear Primera Oferta</span>
         </router-link>
       </div>
 
       <div v-else>
         <div class="overflow-x-auto">
-          <table class="min-w-full divide-y divide-gray-200">
-            <thead class="bg-gradient-to-r from-gray-50 to-gray-100">
+          <table class="w-full">
+            <thead class="bg-gray-1">
               <tr>
-                <th class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
+                <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-dark">
                   Consecutivo
                 </th>
-                <th class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
+                <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-dark">
                   Objeto
                 </th>
-                <th class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
+                <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-dark">
                   Presupuesto
                 </th>
-                <th class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
+                <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-dark">
                   Estado
                 </th>
-                <th class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
+                <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-dark">
                   Fecha Inicio
                 </th>
-                <th class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
+                <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-dark">
                   Fecha Cierre
                 </th>
-                <th class="px-6 py-4 text-right text-xs font-bold text-gray-700 uppercase tracking-wider">
+                <th class="px-6 py-4 text-right text-xs font-semibold uppercase tracking-wider text-dark">
                   Acciones
                 </th>
               </tr>
             </thead>
-            <tbody class="bg-white divide-y divide-gray-200">
+            <tbody class="divide-y divide-gray-3">
               <tr
                 v-for="oferta in ofertas"
                 :key="oferta.id"
-                class="hover:bg-gradient-to-r hover:from-blue-50 hover:to-transparent transition-colors duration-150"
+                class="transition-colors hover:bg-gray-1"
               >
-                <td class="px-6 py-4 whitespace-nowrap">
+                <td class="whitespace-nowrap px-6 py-4">
                   <div class="flex items-center">
-                    <div class="flex-shrink-0 h-10 w-10 flex items-center justify-center bg-blue-100 rounded-lg mr-3">
-                      <DocumentTextIcon class="h-6 w-6 text-blue-600" />
+                    <div class="mr-3 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                      <DocumentTextIcon class="h-6 w-6 text-primary" />
                     </div>
-                    <div class="text-sm font-bold text-gray-900">{{ oferta.consecutivo }}</div>
+                    <div class="text-sm font-semibold text-dark">{{ oferta.consecutivo }}</div>
                   </div>
                 </td>
                 <td class="px-6 py-4">
-                  <div class="text-sm font-medium text-gray-900 max-w-xs">
+                  <div class="max-w-xs text-sm font-medium text-dark">
                     <div class="truncate" :title="oferta.objeto">
                       {{ oferta.objeto }}
                     </div>
                   </div>
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap">
-                  <div class="text-sm font-semibold text-gray-900">
+                <td class="whitespace-nowrap px-6 py-4">
+                  <div class="text-sm font-semibold text-dark">
                     {{ formatCurrency(oferta.presupuesto, oferta.moneda) }}
                   </div>
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap">
+                <td class="whitespace-nowrap px-6 py-4">
                   <span
                     class="badge"
                     :class="getEstadoBadgeClass(oferta.estado)"
@@ -221,30 +230,30 @@
                     {{ getEstadoText(oferta.estado) }}
                   </span>
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">
-                  <div class="flex items-center space-x-1">
-                    <CalendarIcon class="h-4 w-4 text-gray-400" />
+                <td class="whitespace-nowrap px-6 py-4 text-sm text-body-color">
+                  <div class="flex items-center">
+                    <CalendarIcon class="mr-1 h-4 w-4 text-gray-5" />
                     <span>{{ formatDate(oferta.fecha_inicio) }}</span>
                   </div>
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">
-                  <div class="flex items-center space-x-1">
-                    <CalendarIcon class="h-4 w-4 text-gray-400" />
+                <td class="whitespace-nowrap px-6 py-4 text-sm text-body-color">
+                  <div class="flex items-center">
+                    <CalendarIcon class="mr-1 h-4 w-4 text-gray-5" />
                     <span>{{ formatDate(oferta.fecha_cierre) }}</span>
                   </div>
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                  <div class="flex justify-end space-x-2">
+                <td class="whitespace-nowrap px-6 py-4 text-right text-sm font-medium">
+                  <div class="flex justify-end gap-2">
                     <router-link
                       :to="`/ofertas/${oferta.id}`"
-                      class="inline-flex items-center px-3 py-2 text-blue-600 hover:text-blue-900 hover:bg-blue-50 rounded-lg transition-colors duration-150"
+                      class="inline-flex items-center rounded-lg px-3 py-2 text-primary transition hover:bg-primary/10"
                       title="Ver detalle"
                     >
                       <EyeIcon class="h-5 w-5" />
                     </router-link>
                     <router-link
                       :to="`/ofertas/${oferta.id}/editar`"
-                      class="inline-flex items-center px-3 py-2 text-yellow-600 hover:text-yellow-900 hover:bg-yellow-50 rounded-lg transition-colors duration-150"
+                      class="inline-flex items-center rounded-lg px-3 py-2 text-yellow-600 transition hover:bg-yellow-50"
                       title="Editar"
                     >
                       <PencilIcon class="h-5 w-5" />
@@ -256,39 +265,39 @@
           </table>
         </div>
 
-        <!-- Paginación mejorada -->
+        <!-- Paginación TailGrids Style -->
         <div
           v-if="pagination && pagination.total_pages > 1"
-          class="bg-gray-50 px-6 py-4 border-t border-gray-200"
+          class="border-t border-gray-3 bg-gray-1 px-6 py-4"
         >
-          <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="text-sm text-gray-700">
+          <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
+            <div class="text-sm text-body-color">
               Mostrando
-              <span class="font-semibold text-gray-900">{{ pagination.from }}</span>
+              <span class="font-semibold text-dark">{{ pagination.from }}</span>
               a
-              <span class="font-semibold text-gray-900">{{ pagination.to }}</span>
+              <span class="font-semibold text-dark">{{ pagination.to }}</span>
               de
-              <span class="font-semibold text-gray-900">{{ pagination.total }}</span>
+              <span class="font-semibold text-dark">{{ pagination.total }}</span>
               resultados
             </div>
-            <nav class="flex items-center space-x-2">
+            <nav class="flex items-center gap-2">
               <button
                 @click="cambiarPagina(pagination.current_page - 1)"
                 :disabled="pagination.current_page === 1"
-                class="px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                class="inline-flex items-center justify-center rounded-lg border border-gray-3 bg-white px-3 py-2 text-sm font-medium text-dark transition hover:bg-gray-1 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <ChevronLeftIcon class="h-5 w-5" />
               </button>
-              <div class="flex space-x-1">
+              <div class="flex gap-1">
                 <button
                   v-for="page in getVisiblePages()"
                   :key="page"
                   @click="cambiarPagina(page)"
-                  class="px-4 py-2 text-sm font-medium rounded-lg transition-colors"
+                  class="inline-flex items-center justify-center rounded-lg border px-4 py-2 text-sm font-medium transition"
                   :class="
                     page === pagination.current_page
-                      ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-lg'
-                      : 'text-gray-700 bg-white border border-gray-300 hover:bg-gray-50'
+                      ? 'border-primary bg-primary text-white'
+                      : 'border-gray-3 bg-white text-dark hover:bg-gray-1'
                   "
                 >
                   {{ page }}
@@ -297,7 +306,7 @@
               <button
                 @click="cambiarPagina(pagination.current_page + 1)"
                 :disabled="pagination.current_page === pagination.total_pages"
-                class="px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                class="inline-flex items-center justify-center rounded-lg border border-gray-3 bg-white px-3 py-2 text-sm font-medium text-dark transition hover:bg-gray-1 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <ChevronRightIcon class="h-5 w-5" />
               </button>
@@ -340,6 +349,19 @@ const pagination = ref(null);
 const filtros = reactive({
   estado: '',
   fecha_inicio: '',
+});
+
+// Calcular el total de ofertas desde diferentes fuentes
+const totalOfertas = computed(() => {
+  // Intentar obtener el total de la paginación primero
+  if (pagination.value?.total !== undefined && pagination.value?.total !== null) {
+    return pagination.value.total;
+  }
+  
+  // Si no hay paginación, usar el conteo de ofertas actuales
+  // Nota: esto solo mostrará el total de la página actual si hay paginación
+  // pero el backend no está devolviendo el total
+  return ofertas.value.length;
 });
 
 // Calcular estadísticas
@@ -429,11 +451,39 @@ async function cargarOfertas(page = 1) {
 
     const response = await ofertaService.listar(params);
 
-    if (response.success) {
+    // Manejar diferentes estructuras de respuesta
+    // La respuesta puede venir con o sin la propiedad 'success'
+    if (response && (response.success !== false)) {
+      // Obtener las ofertas de diferentes estructuras posibles
       ofertas.value = response.data?.data || response.data || [];
-      pagination.value = response.data?.pagination || null;
+      
+      // Intentar obtener la paginación de diferentes ubicaciones posibles
+      pagination.value = 
+        response.data?.pagination || 
+        response.pagination || 
+        response.data?.meta?.pagination ||
+        response.meta?.pagination ||
+        null;
+      
+      // Si no hay paginación pero hay ofertas, crear una paginación básica
+      if (!pagination.value && ofertas.value.length > 0) {
+        pagination.value = {
+          total: ofertas.value.length,
+          current_page: 1,
+          total_pages: 1,
+          from: 1,
+          to: ofertas.value.length,
+        };
+      }
+      
+      // Debug: mostrar la estructura de la respuesta en consola (solo en desarrollo)
+      if (import.meta.env.DEV) {
+        console.log('Respuesta completa:', response);
+        console.log('Paginación asignada:', pagination.value);
+        console.log('Total de ofertas:', pagination.value?.total);
+      }
     } else {
-      error.value = response.message || 'Error al cargar las ofertas';
+      error.value = response?.message || 'Error al cargar las ofertas';
     }
   } catch (err) {
     error.value = err.message || 'Error al cargar las ofertas';

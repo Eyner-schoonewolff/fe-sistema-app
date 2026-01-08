@@ -3,16 +3,16 @@
     <!-- Sección: Información General -->
     <div class="card">
       <div class="card-header">
-        <h2 class="text-xl font-bold text-gray-900 flex items-center space-x-2">
-          <DocumentTextIcon class="h-6 w-6 text-blue-600" />
-          <span>Información General</span>
+        <h2 class="mb-1 flex items-center text-xl font-bold text-dark">
+          <DocumentTextIcon class="mr-2 h-6 w-6 text-primary" />
+          Información General
         </h2>
-        <p class="text-sm text-gray-600 mt-1">Complete los datos básicos de la oferta</p>
+        <p class="text-sm text-body-color">Complete los datos básicos de la oferta</p>
       </div>
       <div class="card-body space-y-6">
         <!-- Objeto -->
         <div>
-          <label for="objeto" class="block text-sm font-semibold text-gray-700 mb-2">
+          <label for="objeto" class="mb-2 block text-sm font-semibold text-dark">
             Objeto de la Oferta <span class="text-red-500">*</span>
           </label>
           <input
@@ -29,7 +29,7 @@
               <ExclamationCircleIcon class="h-4 w-4" />
               <span>{{ errors.objeto }}</span>
             </p>
-            <p class="text-xs text-gray-500 ml-auto">
+            <p class="ml-auto text-xs text-body-color">
               {{ formData.objeto.length }}/200 caracteres
             </p>
           </div>
@@ -37,7 +37,7 @@
 
         <!-- Descripción -->
         <div>
-          <label for="descripcion" class="block text-sm font-semibold text-gray-700 mb-2">
+          <label for="descripcion" class="mb-2 block text-sm font-semibold text-dark">
             Descripción Detallada <span class="text-red-500">*</span>
           </label>
           <textarea
@@ -54,7 +54,7 @@
               <ExclamationCircleIcon class="h-4 w-4" />
               <span>{{ errors.descripcion }}</span>
             </p>
-            <p class="text-xs text-gray-500 ml-auto">
+            <p class="text-xs text-body-color ml-auto">
               {{ formData.descripcion.length }}/1000 caracteres
             </p>
           </div>
@@ -63,7 +63,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <!-- Moneda -->
           <div>
-            <label for="moneda" class="block text-sm font-semibold text-gray-700 mb-2">
+            <label for="moneda" class="block text-sm font-semibold text-dark mb-2">
               Moneda <span class="text-red-500">*</span>
             </label>
             <div class="relative">
@@ -78,7 +78,7 @@
                 <option value="USD">USD - Dólar Estadounidense</option>
                 <option value="EUR">EUR - Euro</option>
               </select>
-              <ChevronDownIcon class="absolute right-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400 pointer-events-none" />
+              <ChevronDownIcon class="absolute right-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-5 pointer-events-none" />
             </div>
             <p v-if="errors.moneda" class="mt-2 text-sm text-red-600 flex items-center space-x-1">
               <ExclamationCircleIcon class="h-4 w-4" />
@@ -88,12 +88,12 @@
 
           <!-- Presupuesto -->
           <div>
-            <label for="presupuesto" class="block text-sm font-semibold text-gray-700 mb-2">
+            <label for="presupuesto" class="block text-sm font-semibold text-dark mb-2">
               Presupuesto <span class="text-red-500">*</span>
             </label>
             <div class="relative">
               <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                <span class="text-gray-500 text-sm font-medium">{{ formData.moneda || '---' }}</span>
+                <span class="text-body-color text-sm font-medium">{{ formData.moneda || '---' }}</span>
               </div>
               <input
                 id="presupuesto"
@@ -114,7 +114,7 @@
 
           <!-- Actividad -->
           <div class="md:col-span-2">
-            <label for="actividad_id" class="block text-sm font-semibold text-gray-700 mb-2">
+            <label for="actividad_id" class="block text-sm font-semibold text-dark mb-2">
               Actividad <span class="text-red-500">*</span>
             </label>
             <div class="relative">
@@ -130,7 +130,7 @@
                   {{ actividad.codigo_producto }} - {{ actividad.producto }}
                 </option>
               </select>
-              <ChevronDownIcon class="absolute right-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400 pointer-events-none" />
+              <ChevronDownIcon class="absolute right-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-5 pointer-events-none" />
               <div v-if="isLoadingActividades" class="absolute right-10 top-1/2 transform -translate-y-1/2">
                 <div class="animate-spin rounded-full h-4 w-4 border-2 border-blue-600 border-t-transparent"></div>
               </div>
@@ -147,17 +147,17 @@
     <!-- Sección: Cronograma -->
     <div class="card">
       <div class="card-header">
-        <h2 class="text-xl font-bold text-gray-900 flex items-center space-x-2">
-          <CalendarIcon class="h-6 w-6 text-blue-600" />
-          <span>Cronograma</span>
+        <h2 class="mb-1 flex items-center text-xl font-bold text-dark">
+          <CalendarIcon class="mr-2 h-6 w-6 text-primary" />
+          Cronograma
         </h2>
-        <p class="text-sm text-gray-600 mt-1">Defina las fechas y horarios de inicio y cierre</p>
+        <p class="text-sm text-body-color mt-1">Defina las fechas y horarios de inicio y cierre</p>
       </div>
       <div class="card-body">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <!-- Fecha de Inicio -->
           <div>
-            <label for="fecha_inicio" class="block text-sm font-semibold text-gray-700 mb-2">
+            <label for="fecha_inicio" class="block text-sm font-semibold text-dark mb-2">
               Fecha de Inicio <span class="text-red-500">*</span>
             </label>
             <div class="relative">
@@ -168,7 +168,6 @@
                 class="input-field"
                 :class="{ 'input-field-error': errors.fecha_inicio }"
               />
-              <CalendarIcon class="absolute right-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400 pointer-events-none" />
             </div>
             <p v-if="errors.fecha_inicio" class="mt-2 text-sm text-red-600 flex items-center space-x-1">
               <ExclamationCircleIcon class="h-4 w-4" />
@@ -178,7 +177,7 @@
 
           <!-- Hora de Inicio -->
           <div>
-            <label for="hora_inicio" class="block text-sm font-semibold text-gray-700 mb-2">
+            <label for="hora_inicio" class="block text-sm font-semibold text-dark mb-2">
               Hora de Inicio <span class="text-red-500">*</span>
             </label>
             <div class="relative">
@@ -189,7 +188,7 @@
                 class="input-field"
                 :class="{ 'input-field-error': errors.hora_inicio }"
               />
-              <ClockIcon class="absolute right-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400 pointer-events-none" />
+              <ClockIcon class="absolute right-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-5 pointer-events-none" />
             </div>
             <p v-if="errors.hora_inicio" class="mt-2 text-sm text-red-600 flex items-center space-x-1">
               <ExclamationCircleIcon class="h-4 w-4" />
@@ -199,7 +198,7 @@
 
           <!-- Fecha de Cierre -->
           <div>
-            <label for="fecha_cierre" class="block text-sm font-semibold text-gray-700 mb-2">
+            <label for="fecha_cierre" class="block text-sm font-semibold text-dark mb-2">
               Fecha de Cierre <span class="text-red-500">*</span>
             </label>
             <div class="relative">
@@ -210,7 +209,6 @@
                 class="input-field"
                 :class="{ 'input-field-error': errors.fecha_cierre }"
               />
-              <CalendarIcon class="absolute right-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400 pointer-events-none" />
             </div>
             <p v-if="errors.fecha_cierre" class="mt-2 text-sm text-red-600 flex items-center space-x-1">
               <ExclamationCircleIcon class="h-4 w-4" />
@@ -220,7 +218,7 @@
 
           <!-- Hora de Cierre -->
           <div>
-            <label for="hora_cierre" class="block text-sm font-semibold text-gray-700 mb-2">
+            <label for="hora_cierre" class="block text-sm font-semibold text-dark mb-2">
               Hora de Cierre <span class="text-red-500">*</span>
             </label>
             <div class="relative">
@@ -231,7 +229,7 @@
                 class="input-field"
                 :class="{ 'input-field-error': errors.hora_cierre }"
               />
-              <ClockIcon class="absolute right-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400 pointer-events-none" />
+              <ClockIcon class="absolute right-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-5 pointer-events-none" />
             </div>
             <p v-if="errors.hora_cierre" class="mt-2 text-sm text-red-600 flex items-center space-x-1">
               <ExclamationCircleIcon class="h-4 w-4" />
@@ -255,15 +253,15 @@
     <!-- Sección: Estado -->
     <div class="card">
       <div class="card-header">
-        <h2 class="text-xl font-bold text-gray-900 flex items-center space-x-2">
-          <CheckCircleIcon class="h-6 w-6 text-blue-600" />
-          <span>Estado de la Oferta</span>
+        <h2 class="mb-1 flex items-center text-xl font-bold text-dark">
+          <CheckCircleIcon class="mr-2 h-6 w-6 text-primary" />
+          Estado de la Oferta
         </h2>
-        <p class="text-sm text-gray-600 mt-1">Seleccione el estado inicial de la oferta</p>
+        <p class="text-sm text-body-color mt-1">Seleccione el estado inicial de la oferta</p>
       </div>
       <div class="card-body">
         <div>
-          <label for="estado" class="block text-sm font-semibold text-gray-700 mb-2">
+          <label for="estado" class="block text-sm font-semibold text-dark mb-2">
             Estado <span class="text-red-500">*</span>
           </label>
           <div class="relative">
@@ -279,7 +277,7 @@
               <option value="CERRADA">Cerrada</option>
               <option value="CANCELADA">Cancelada</option>
             </select>
-            <ChevronDownIcon class="absolute right-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400 pointer-events-none" />
+            <ChevronDownIcon class="absolute right-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-5 pointer-events-none" />
           </div>
           <p v-if="errors.estado" class="mt-2 text-sm text-red-600 flex items-center space-x-1">
             <ExclamationCircleIcon class="h-4 w-4" />
@@ -299,7 +297,7 @@
       </router-link>
       <button
         type="submit"
-        :disabled="isSubmitting || hasErrors"
+        :disabled="isSubmitting"
         class="btn-primary"
       >
         <span v-if="isSubmitting" class="flex items-center justify-center space-x-2">
@@ -513,12 +511,25 @@ async function handleSubmit() {
 
   try {
     emit('submit', { ...formData });
+    // El estado se reseteará cuando el componente padre termine de procesar
+    // llamando al método resetSubmittingState expuesto
   } catch (error) {
     console.error('Error al guardar oferta:', error);
-  } finally {
     isSubmitting.value = false;
   }
 }
+
+/**
+ * Expone un método para resetear el estado de envío
+ * Esto permite que el componente padre resetee el estado cuando termine
+ */
+function resetSubmittingState() {
+  isSubmitting.value = false;
+}
+
+defineExpose({
+  resetSubmittingState,
+});
 
 // Observar cambios en initialData
 watch(

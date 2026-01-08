@@ -1,28 +1,28 @@
 <template>
-  <div class="container mx-auto px-4 lg:px-8 py-8">
-    <!-- Header mejorado -->
+  <div class="container mx-auto px-4 py-12 lg:px-8">
+    <!-- Header TailGrids Style -->
     <div class="mb-8">
-      <div class="flex items-center space-x-3 mb-4">
-        <div class="flex items-center justify-center w-12 h-12 bg-gradient-to-br from-green-600 to-green-700 rounded-xl shadow-lg">
+      <div class="mb-6 flex items-center">
+        <div class="mr-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary">
           <PlusCircleIcon class="h-7 w-7 text-white" />
         </div>
         <div>
-          <h1 class="text-3xl font-bold text-gray-900">Crear Nueva Oferta</h1>
-          <p class="text-gray-600 mt-1">Complete el formulario para crear una nueva oferta</p>
+          <h1 class="mb-2 text-3xl font-bold text-dark">Crear Nueva Oferta</h1>
+          <p class="text-base text-body-color">Complete el formulario para crear una nueva oferta</p>
         </div>
       </div>
     </div>
 
-    <!-- Mensaje de error -->
-    <div v-if="error" class="mb-6 p-4 bg-red-50 border-l-4 border-red-500 rounded-r-lg">
-      <div class="flex items-center space-x-2">
-        <ExclamationTriangleIcon class="h-5 w-5 text-red-600 flex-shrink-0" />
-        <p class="text-red-800 font-medium">{{ error }}</p>
+    <!-- Mensaje de error TailGrids Style -->
+    <div v-if="error" class="mb-6 rounded-lg border-l-4 border-red-500 bg-red-50 p-4">
+      <div class="flex items-center">
+        <ExclamationTriangleIcon class="mr-2 h-5 w-5 flex-shrink-0 text-red-600" />
+        <p class="font-medium text-red-800">{{ error }}</p>
       </div>
     </div>
 
     <!-- Formulario -->
-    <OfertaForm @submit="handleSubmit" />
+    <OfertaForm ref="ofertaFormRef" @submit="handleSubmit" />
 
     <!-- Modal de documentos -->
     <DocumentModal
@@ -46,6 +46,7 @@ const router = useRouter();
 const error = ref(null);
 const ofertaCreada = ref(null);
 const showDocumentModal = ref(false);
+const ofertaFormRef = ref(null);
 
 /**
  * Maneja la creación de la oferta
@@ -57,6 +58,10 @@ async function handleSubmit(formData) {
     const response = await ofertaService.crear(formData);
 
     if (response.success) {
+      // Resetear el estado de envío antes de continuar
+      if (ofertaFormRef.value && ofertaFormRef.value.resetSubmittingState) {
+        ofertaFormRef.value.resetSubmittingState();
+      }
       ofertaCreada.value = response.data;
       // Preguntar si desea agregar documentos
       if (confirm('¿Desea agregar documentos a esta oferta ahora?')) {
@@ -71,10 +76,18 @@ async function handleSubmit(formData) {
       } else {
         error.value = response.message || 'Error al crear la oferta';
       }
+      // Resetear el estado de envío cuando hay un error para permitir reintentar
+      if (ofertaFormRef.value && ofertaFormRef.value.resetSubmittingState) {
+        ofertaFormRef.value.resetSubmittingState();
+      }
     }
   } catch (err) {
     error.value = err.message || 'Error al crear la oferta';
     console.error('Error al crear oferta:', err);
+    // Resetear el estado de envío cuando hay un error para permitir reintentar
+    if (ofertaFormRef.value && ofertaFormRef.value.resetSubmittingState) {
+      ofertaFormRef.value.resetSubmittingState();
+    }
   }
 }
 

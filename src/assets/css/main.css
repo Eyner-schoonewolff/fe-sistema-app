@@ -2,56 +2,77 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Estilos personalizados para mejorar la UI */
+/* TailGrids Color Variables */
+:root {
+  --primary: #4f46e5;
+  --primary-dark: #4338ca;
+  --secondary: #6366f1;
+  --dark: #1e293b;
+  --dark-2: #334155;
+  --body-color: #64748b;
+  --body-color-dark: #94a3b8;
+  --gray-1: #f8fafc;
+  --gray-2: #f1f5f9;
+  --gray-3: #e2e8f0;
+  --gray-4: #cbd5e1;
+  --gray-5: #94a3b8;
+  --gray-6: #64748b;
+  --gray-7: #475569;
+  --gray-8: #334155;
+  --gray-9: #1e293b;
+}
+
+/* Estilos base TailGrids */
 @layer base {
   body {
-    @apply antialiased;
+    @apply antialiased text-base text-body-color;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold text-dark;
   }
 }
 
 @layer components {
-  /* Botones mejorados */
+  /* Botones TailGrids Style */
   .btn-primary {
-    @apply px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none;
+    @apply inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 text-center text-base font-medium text-white transition hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
   .btn-secondary {
-    @apply px-6 py-3 bg-white text-gray-700 font-semibold border-2 border-gray-300 rounded-lg shadow-md hover:shadow-lg hover:border-gray-400 transform hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2;
+    @apply inline-flex items-center justify-center rounded-lg border border-gray-3 bg-white px-6 py-3 text-center text-base font-medium text-dark transition hover:border-primary hover:bg-gray-1 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2;
   }
 
   .btn-danger {
-    @apply px-6 py-3 bg-gradient-to-r from-red-600 to-red-700 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2;
+    @apply inline-flex items-center justify-center rounded-lg bg-red-600 px-6 py-3 text-center text-base font-medium text-white transition hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2;
   }
 
-  /* Cards mejoradas */
+  /* Cards TailGrids Style */
   .card {
-    @apply bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 border border-gray-100;
+    @apply rounded-lg bg-white shadow-sm border border-gray-3 transition-shadow duration-300 hover:shadow-md;
   }
 
   .card-header {
-    @apply px-6 py-4 border-b border-gray-200 bg-gradient-to-r from-gray-50 to-white;
+    @apply px-6 py-4 border-b border-gray-3 bg-gray-1;
   }
 
   .card-body {
     @apply px-6 py-4;
   }
 
-  /* Inputs mejorados */
+  /* Inputs TailGrids Style */
   .input-field {
-    @apply w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 placeholder-gray-400;
-  }
-
-  .input-field:focus {
-    @apply shadow-lg;
+    @apply w-full rounded-lg border border-gray-3 bg-white px-4 py-3 text-base text-dark placeholder:text-body-color focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition;
   }
 
   .input-field-error {
-    @apply border-red-500 focus:ring-red-500;
+    @apply border-red-500 focus:border-red-500 focus:ring-red-500/20;
   }
 
-  /* Badges mejorados */
+  /* Badges TailGrids Style */
   .badge {
-    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold;
+    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold;
   }
 
   .badge-success {
@@ -71,6 +92,31 @@
   }
 
   .badge-gray {
-    @apply bg-gray-100 text-gray-800;
+    @apply bg-gray-2 text-gray-7;
+  }
+
+  /* Utility Classes TailGrids */
+  .text-primary {
+    color: var(--primary);
+  }
+
+  .text-dark {
+    color: var(--dark);
+  }
+
+  .text-body-color {
+    color: var(--body-color);
+  }
+
+  .bg-primary {
+    background-color: var(--primary);
+  }
+
+  .bg-dark {
+    background-color: var(--dark);
+  }
+
+  .border-primary {
+    border-color: var(--primary);
   }
 }

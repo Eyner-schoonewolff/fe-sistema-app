@@ -1,34 +1,34 @@
 <template>
-  <div class="container mx-auto px-4 lg:px-8 py-8">
-    <!-- Header mejorado -->
+  <div class="container mx-auto px-4 py-12 lg:px-8">
+    <!-- Header TailGrids Style -->
     <div class="mb-8">
-      <div class="flex items-center space-x-3 mb-4">
-        <div class="flex items-center justify-center w-12 h-12 bg-gradient-to-br from-yellow-600 to-yellow-700 rounded-xl shadow-lg">
+      <div class="mb-6 flex items-center">
+        <div class="mr-4 flex h-12 w-12 items-center justify-center rounded-lg bg-yellow-500">
           <PencilIcon class="h-7 w-7 text-white" />
         </div>
         <div>
-          <h1 class="text-3xl font-bold text-gray-900">Editar Oferta</h1>
-          <p v-if="oferta" class="text-gray-600 mt-1">
-            Consecutivo: <span class="font-semibold text-blue-600">{{ oferta.consecutivo }}</span>
+          <h1 class="mb-2 text-3xl font-bold text-dark">Editar Oferta</h1>
+          <p v-if="oferta" class="text-base text-body-color">
+            Consecutivo: <span class="font-semibold text-primary">{{ oferta.consecutivo }}</span>
           </p>
         </div>
       </div>
     </div>
 
-    <!-- Loading State -->
+    <!-- Loading State TailGrids Style -->
     <div v-if="isLoading" class="card p-12 text-center">
-      <div class="inline-block animate-spin rounded-full h-12 w-12 border-4 border-blue-600 border-t-transparent"></div>
-      <p class="mt-4 text-gray-600 font-medium">Cargando información de la oferta...</p>
+      <div class="inline-block h-12 w-12 animate-spin rounded-full border-4 border-primary border-t-transparent"></div>
+      <p class="mt-4 text-base font-medium text-body-color">Cargando información de la oferta...</p>
     </div>
 
-    <!-- Error State -->
+    <!-- Error State TailGrids Style -->
     <div v-else-if="error" class="card p-8">
       <div class="text-center">
-        <div class="inline-flex items-center justify-center w-16 h-16 bg-red-100 rounded-full mb-4">
+        <div class="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-red-100">
           <ExclamationTriangleIcon class="h-8 w-8 text-red-600" />
         </div>
-        <h3 class="text-lg font-semibold text-gray-900 mb-2">Error al cargar la oferta</h3>
-        <p class="text-red-600 mb-4">{{ error }}</p>
+        <h3 class="mb-2 text-lg font-semibold text-dark">Error al cargar la oferta</h3>
+        <p class="mb-4 text-red-600">{{ error }}</p>
         <button
           @click="$router.push('/ofertas')"
           class="btn-primary"
@@ -40,86 +40,86 @@
 
     <!-- Contenido principal -->
     <div v-else>
-      <!-- Mensaje de error al enviar -->
-      <div v-if="errorSubmit" class="mb-6 p-4 bg-red-50 border-l-4 border-red-500 rounded-r-lg">
-        <div class="flex items-center space-x-2">
-          <ExclamationTriangleIcon class="h-5 w-5 text-red-600 flex-shrink-0" />
-          <p class="text-red-800 font-medium">{{ errorSubmit }}</p>
+      <!-- Mensaje de error al enviar TailGrids Style -->
+      <div v-if="errorSubmit" class="mb-6 rounded-lg border-l-4 border-red-500 bg-red-50 p-4">
+        <div class="flex items-center">
+          <ExclamationTriangleIcon class="mr-2 h-5 w-5 flex-shrink-0 text-red-600" />
+          <p class="font-medium text-red-800">{{ errorSubmit }}</p>
         </div>
       </div>
 
       <!-- Formulario -->
       <OfertaForm :initial-data="oferta" :is-edit-mode="true" @submit="handleSubmit" />
 
-      <!-- Sección de documentos mejorada -->
+      <!-- Sección de documentos TailGrids Style -->
       <div class="card mt-6">
         <div class="card-header">
           <div class="flex items-center justify-between">
             <div>
-              <h2 class="text-xl font-bold text-gray-900 flex items-center space-x-2">
-                <DocumentIcon class="h-6 w-6 text-blue-600" />
-                <span>Documentos Adjuntos</span>
+              <h2 class="mb-1 flex items-center text-xl font-bold text-dark">
+                <DocumentIcon class="mr-2 h-6 w-6 text-primary" />
+                Documentos Adjuntos
               </h2>
-              <p class="text-sm text-gray-600 mt-1">Gestiona los documentos asociados a esta oferta</p>
+              <p class="text-sm text-body-color">Gestiona los documentos asociados a esta oferta</p>
             </div>
             <button
               @click="showDocumentModal = true"
-              class="btn-primary flex items-center space-x-2"
+              class="btn-primary"
             >
-              <PlusIcon class="h-5 w-5" />
+              <PlusIcon class="mr-2 h-5 w-5" />
               <span>Agregar Documento</span>
             </button>
           </div>
         </div>
         <div class="card-body">
-          <div v-if="documentos.length === 0" class="text-center py-12">
-            <div class="inline-flex items-center justify-center w-16 h-16 bg-gray-100 rounded-full mb-4">
-              <DocumentIcon class="h-8 w-8 text-gray-400" />
+          <div v-if="documentos.length === 0" class="py-12 text-center">
+            <div class="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-gray-2">
+              <DocumentIcon class="h-8 w-8 text-gray-5" />
             </div>
-            <p class="text-gray-600 font-medium mb-2">No hay documentos cargados</p>
-            <p class="text-sm text-gray-500 mb-4">La oferta debe tener al menos un documento para poder editarse</p>
+            <p class="mb-2 font-medium text-body-color">No hay documentos cargados</p>
+            <p class="mb-4 text-sm text-body-color">La oferta debe tener al menos un documento para poder editarse</p>
             <button
               @click="showDocumentModal = true"
-              class="btn-primary inline-flex items-center space-x-2"
+              class="btn-primary inline-flex items-center"
             >
-              <PlusIcon class="h-5 w-5" />
+              <PlusIcon class="mr-2 h-5 w-5" />
               <span>Agregar Primer Documento</span>
             </button>
           </div>
 
-          <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div v-else class="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div
               v-for="documento in documentos"
               :key="documento.id"
-              class="p-4 border-2 border-gray-200 rounded-xl hover:border-blue-300 hover:shadow-md transition-all duration-200"
+              class="rounded-lg border-2 border-gray-3 p-4 transition-all hover:border-primary hover:shadow-md"
             >
               <div class="flex items-start justify-between">
-                <div class="flex-1 min-w-0">
-                  <div class="flex items-center space-x-3 mb-2">
-                    <div class="flex-shrink-0">
-                      <div class="flex items-center justify-center w-10 h-10 bg-blue-100 rounded-lg">
-                        <DocumentIcon class="h-6 w-6 text-blue-600" />
+                <div class="min-w-0 flex-1">
+                  <div class="mb-2 flex items-center">
+                    <div class="mr-3 flex-shrink-0">
+                      <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
+                        <DocumentIcon class="h-6 w-6 text-primary" />
                       </div>
                     </div>
-                    <div class="flex-1 min-w-0">
-                      <h3 class="text-base font-semibold text-gray-900 truncate">{{ documento.titulo }}</h3>
-                      <p v-if="documento.descripcion" class="text-sm text-gray-600 mt-1 line-clamp-2">
+                    <div class="min-w-0 flex-1">
+                      <h3 class="truncate text-base font-semibold text-dark">{{ documento.titulo }}</h3>
+                      <p v-if="documento.descripcion" class="mt-1 line-clamp-2 text-sm text-body-color">
                         {{ documento.descripcion }}
                       </p>
                     </div>
                   </div>
-                  <div class="flex items-center space-x-4 mt-3 text-xs text-gray-500">
-                    <span class="flex items-center space-x-1">
-                      <CalendarIcon class="h-4 w-4" />
+                  <div class="mt-3 flex items-center text-xs text-body-color">
+                    <span class="flex items-center">
+                      <CalendarIcon class="mr-1 h-4 w-4" />
                       <span>{{ formatDate(documento.creado_en) }}</span>
                     </span>
                   </div>
                 </div>
-                <div class="ml-4 flex-shrink-0 flex space-x-2">
+                <div class="ml-4 flex flex-shrink-0 gap-2">
                   <a
                     :href="getDocumentUrl(documento.archivo)"
                     target="_blank"
-                    class="inline-flex items-center px-3 py-2 text-sm font-medium text-blue-600 hover:text-blue-900 hover:bg-blue-50 rounded-lg transition-colors"
+                    class="inline-flex items-center rounded-lg px-3 py-2 text-sm font-medium text-primary transition hover:bg-primary/10"
                     title="Ver documento"
                   >
                     <EyeIcon class="h-5 w-5" />

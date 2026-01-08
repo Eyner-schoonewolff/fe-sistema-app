@@ -1,17 +1,17 @@
 <template>
-  <div class="container mx-auto px-4 lg:px-8 py-8">
-    <!-- Header mejorado -->
+  <div class="container mx-auto px-4 py-12 lg:px-8">
+    <!-- Header TailGrids Style -->
     <div class="mb-8">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+      <div class="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
-          <div class="flex items-center space-x-3 mb-2">
-            <div class="flex items-center justify-center w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl shadow-lg">
+          <div class="mb-2 flex items-center">
+            <div class="mr-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary">
               <DocumentTextIcon class="h-7 w-7 text-white" />
             </div>
             <div>
-              <h1 class="text-3xl font-bold text-gray-900">Detalle de Oferta</h1>
-              <p v-if="oferta" class="text-sm text-gray-600 mt-1">
-                Consecutivo: <span class="font-semibold text-blue-600">{{ oferta.consecutivo }}</span>
+              <h1 class="mb-2 text-3xl font-bold text-dark">Detalle de Oferta</h1>
+              <p v-if="oferta" class="text-base text-body-color">
+                Consecutivo: <span class="font-semibold text-primary">{{ oferta.consecutivo }}</span>
               </p>
             </div>
           </div>
@@ -19,37 +19,37 @@
         <div class="flex flex-wrap gap-3">
           <router-link
             to="/ofertas"
-            class="btn-secondary flex items-center space-x-2"
+            class="btn-secondary"
           >
-            <ArrowLeftIcon class="h-5 w-5" />
+            <ArrowLeftIcon class="mr-2 h-5 w-5" />
             <span>Volver</span>
           </router-link>
           <router-link
             v-if="oferta"
             :to="`/ofertas/${oferta.id}/editar`"
-            class="btn-primary flex items-center space-x-2"
+            class="btn-primary"
           >
-            <PencilIcon class="h-5 w-5" />
+            <PencilIcon class="mr-2 h-5 w-5" />
             <span>Editar Oferta</span>
           </router-link>
         </div>
       </div>
     </div>
 
-    <!-- Loading State -->
+    <!-- Loading State TailGrids Style -->
     <div v-if="isLoading" class="card p-12 text-center">
-      <div class="inline-block animate-spin rounded-full h-12 w-12 border-4 border-blue-600 border-t-transparent"></div>
-      <p class="mt-4 text-gray-600 font-medium">Cargando información de la oferta...</p>
+      <div class="inline-block h-12 w-12 animate-spin rounded-full border-4 border-primary border-t-transparent"></div>
+      <p class="mt-4 text-base font-medium text-body-color">Cargando información de la oferta...</p>
     </div>
 
-    <!-- Error State -->
+    <!-- Error State TailGrids Style -->
     <div v-else-if="error" class="card p-8">
       <div class="text-center">
-        <div class="inline-flex items-center justify-center w-16 h-16 bg-red-100 rounded-full mb-4">
+        <div class="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-red-100">
           <ExclamationTriangleIcon class="h-8 w-8 text-red-600" />
         </div>
-        <h3 class="text-lg font-semibold text-gray-900 mb-2">Error al cargar la oferta</h3>
-        <p class="text-red-600 mb-4">{{ error }}</p>
+        <h3 class="mb-2 text-lg font-semibold text-dark">Error al cargar la oferta</h3>
+        <p class="mb-4 text-red-600">{{ error }}</p>
         <button
           @click="$router.push('/ofertas')"
           class="btn-primary"
@@ -61,29 +61,29 @@
 
     <!-- Contenido principal -->
     <div v-else-if="oferta" class="space-y-6">
-      <!-- Tarjeta de resumen -->
-      <div class="card bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200">
+      <!-- Tarjeta de resumen TailGrids Style -->
+      <div class="card bg-primary/5">
         <div class="card-body">
-          <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-            <div class="flex items-center space-x-3">
-              <div class="flex-shrink-0">
-                <div class="flex items-center justify-center w-12 h-12 bg-blue-600 rounded-lg">
+          <div class="grid grid-cols-1 gap-6 md:grid-cols-4">
+            <div class="flex items-center">
+              <div class="mr-3 flex-shrink-0">
+                <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-primary">
                   <CurrencyDollarIcon class="h-6 w-6 text-white" />
                 </div>
               </div>
               <div>
-                <p class="text-sm font-medium text-blue-600">Presupuesto</p>
-                <p class="text-lg font-bold text-blue-900">{{ formatCurrency(oferta.presupuesto, oferta.moneda) }}</p>
+                <p class="text-sm font-medium text-body-color">Presupuesto</p>
+                <p class="text-lg font-bold text-dark">{{ formatCurrency(oferta.presupuesto, oferta.moneda) }}</p>
               </div>
             </div>
-            <div class="flex items-center space-x-3">
-              <div class="flex-shrink-0">
-                <div class="flex items-center justify-center w-12 h-12 bg-green-600 rounded-lg">
+            <div class="flex items-center">
+              <div class="mr-3 flex-shrink-0">
+                <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-green-500">
                   <CheckCircleIcon class="h-6 w-6 text-white" />
                 </div>
               </div>
               <div>
-                <p class="text-sm font-medium text-green-600">Estado</p>
+                <p class="text-sm font-medium text-body-color">Estado</p>
                 <span
                   class="badge mt-1"
                   :class="getEstadoBadgeClass(oferta.estado)"
@@ -92,48 +92,48 @@
                 </span>
               </div>
             </div>
-            <div class="flex items-center space-x-3">
-              <div class="flex-shrink-0">
-                <div class="flex items-center justify-center w-12 h-12 bg-purple-600 rounded-lg">
+            <div class="flex items-center">
+              <div class="mr-3 flex-shrink-0">
+                <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-purple-500">
                   <CalendarIcon class="h-6 w-6 text-white" />
                 </div>
               </div>
               <div>
-                <p class="text-sm font-medium text-purple-600">Fecha Inicio</p>
-                <p class="text-sm font-semibold text-purple-900">{{ formatDate(oferta.fecha_inicio) }}</p>
+                <p class="text-sm font-medium text-body-color">Fecha Inicio</p>
+                <p class="text-sm font-semibold text-dark">{{ formatDate(oferta.fecha_inicio) }}</p>
               </div>
             </div>
-            <div class="flex items-center space-x-3">
-              <div class="flex-shrink-0">
-                <div class="flex items-center justify-center w-12 h-12 bg-orange-600 rounded-lg">
+            <div class="flex items-center">
+              <div class="mr-3 flex-shrink-0">
+                <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-orange-500">
                   <ClockIcon class="h-6 w-6 text-white" />
                 </div>
               </div>
               <div>
-                <p class="text-sm font-medium text-orange-600">Fecha Cierre</p>
-                <p class="text-sm font-semibold text-orange-900">{{ formatDate(oferta.fecha_cierre) }}</p>
+                <p class="text-sm font-medium text-body-color">Fecha Cierre</p>
+                <p class="text-sm font-semibold text-dark">{{ formatDate(oferta.fecha_cierre) }}</p>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Información General -->
+      <!-- Información General TailGrids Style -->
       <div class="card">
         <div class="card-header">
-          <h2 class="text-xl font-bold text-gray-900 flex items-center space-x-2">
-            <InformationCircleIcon class="h-6 w-6 text-blue-600" />
-            <span>Información General</span>
+          <h2 class="mb-1 flex items-center text-xl font-bold text-dark">
+            <InformationCircleIcon class="mr-2 h-6 w-6 text-primary" />
+            Información General
           </h2>
         </div>
         <div class="card-body">
-          <dl class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <dl class="grid grid-cols-1 gap-6 md:grid-cols-2">
             <div>
-              <dt class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Consecutivo</dt>
-              <dd class="text-lg font-bold text-gray-900">{{ oferta.consecutivo }}</dd>
+              <dt class="mb-2 text-sm font-semibold uppercase tracking-wide text-body-color">Consecutivo</dt>
+              <dd class="text-lg font-bold text-dark">{{ oferta.consecutivo }}</dd>
             </div>
             <div>
-              <dt class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Estado</dt>
+              <dt class="mb-2 text-sm font-semibold uppercase tracking-wide text-body-color">Estado</dt>
               <dd class="mt-1">
                 <span
                   class="badge"
@@ -144,163 +144,161 @@
               </dd>
             </div>
             <div class="md:col-span-2">
-              <dt class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Objeto</dt>
-              <dd class="text-base text-gray-900 leading-relaxed">{{ oferta.objeto }}</dd>
+              <dt class="mb-2 text-sm font-semibold uppercase tracking-wide text-body-color">Objeto</dt>
+              <dd class="text-base leading-relaxed text-dark">{{ oferta.objeto }}</dd>
             </div>
             <div class="md:col-span-2">
-              <dt class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Descripción</dt>
-              <dd class="text-base text-gray-700 leading-relaxed whitespace-pre-wrap">{{ oferta.descripcion }}</dd>
+              <dt class="mb-2 text-sm font-semibold uppercase tracking-wide text-body-color">Descripción</dt>
+              <dd class="whitespace-pre-wrap text-base leading-relaxed text-body-color">{{ oferta.descripcion }}</dd>
             </div>
             <div>
-              <dt class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Moneda</dt>
-              <dd class="text-base font-semibold text-gray-900">{{ oferta.moneda }}</dd>
+              <dt class="mb-2 text-sm font-semibold uppercase tracking-wide text-body-color">Moneda</dt>
+              <dd class="text-base font-semibold text-dark">{{ oferta.moneda }}</dd>
             </div>
             <div>
-              <dt class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Presupuesto</dt>
-              <dd class="text-lg font-bold text-gray-900">{{ formatCurrency(oferta.presupuesto, oferta.moneda) }}</dd>
+              <dt class="mb-2 text-sm font-semibold uppercase tracking-wide text-body-color">Presupuesto</dt>
+              <dd class="text-lg font-bold text-dark">{{ formatCurrency(oferta.presupuesto, oferta.moneda) }}</dd>
             </div>
           </dl>
         </div>
       </div>
 
-      <!-- Actividad -->
+      <!-- Actividad TailGrids Style -->
       <div v-if="oferta.actividad" class="card">
         <div class="card-header">
-          <h2 class="text-xl font-bold text-gray-900 flex items-center space-x-2">
-            <TagIcon class="h-6 w-6 text-blue-600" />
-            <span>Información de Actividad</span>
+          <h2 class="mb-1 flex items-center text-xl font-bold text-dark">
+            <TagIcon class="mr-2 h-6 w-6 text-primary" />
+            Información de Actividad
           </h2>
         </div>
         <div class="card-body">
-          <dl class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <dl class="grid grid-cols-1 gap-6 md:grid-cols-2">
             <div>
-              <dt class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Código Producto</dt>
-              <dd class="text-base font-semibold text-gray-900">{{ oferta.actividad.codigo_producto }}</dd>
+              <dt class="mb-2 text-sm font-semibold uppercase tracking-wide text-body-color">Código Producto</dt>
+              <dd class="text-base font-semibold text-dark">{{ oferta.actividad.codigo_producto }}</dd>
             </div>
             <div>
-              <dt class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Producto</dt>
-              <dd class="text-base text-gray-900">{{ oferta.actividad.producto }}</dd>
+              <dt class="mb-2 text-sm font-semibold uppercase tracking-wide text-body-color">Producto</dt>
+              <dd class="text-base text-dark">{{ oferta.actividad.producto }}</dd>
             </div>
             <div>
-              <dt class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Código Clase</dt>
-              <dd class="text-base text-gray-900">{{ oferta.actividad.codigo_clase }}</dd>
+              <dt class="mb-2 text-sm font-semibold uppercase tracking-wide text-body-color">Código Clase</dt>
+              <dd class="text-base text-dark">{{ oferta.actividad.codigo_clase }}</dd>
             </div>
             <div>
-              <dt class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Clase</dt>
-              <dd class="text-base text-gray-900">{{ oferta.actividad.clase }}</dd>
+              <dt class="mb-2 text-sm font-semibold uppercase tracking-wide text-body-color">Clase</dt>
+              <dd class="text-base text-dark">{{ oferta.actividad.clase }}</dd>
             </div>
             <div>
-              <dt class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Código Familia</dt>
-              <dd class="text-base text-gray-900">{{ oferta.actividad.codigo_familia }}</dd>
+              <dt class="mb-2 text-sm font-semibold uppercase tracking-wide text-body-color">Código Familia</dt>
+              <dd class="text-base text-dark">{{ oferta.actividad.codigo_familia }}</dd>
             </div>
             <div>
-              <dt class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Familia</dt>
-              <dd class="text-base text-gray-900">{{ oferta.actividad.familia }}</dd>
+              <dt class="mb-2 text-sm font-semibold uppercase tracking-wide text-body-color">Familia</dt>
+              <dd class="text-base text-dark">{{ oferta.actividad.familia }}</dd>
             </div>
             <div>
-              <dt class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Código Segmento</dt>
-              <dd class="text-base text-gray-900">{{ oferta.actividad.codigo_segmento }}</dd>
+              <dt class="mb-2 text-sm font-semibold uppercase tracking-wide text-body-color">Código Segmento</dt>
+              <dd class="text-base text-dark">{{ oferta.actividad.codigo_segmento }}</dd>
             </div>
             <div>
-              <dt class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Segmento</dt>
-              <dd class="text-base text-gray-900">{{ oferta.actividad.segmento }}</dd>
+              <dt class="mb-2 text-sm font-semibold uppercase tracking-wide text-body-color">Segmento</dt>
+              <dd class="text-base text-dark">{{ oferta.actividad.segmento }}</dd>
             </div>
           </dl>
         </div>
       </div>
 
-      <!-- Cronograma -->
+      <!-- Cronograma TailGrids Style -->
       <div class="card">
         <div class="card-header">
-          <h2 class="text-xl font-bold text-gray-900 flex items-center space-x-2">
-            <CalendarIcon class="h-6 w-6 text-blue-600" />
-            <span>Cronograma</span>
+          <h2 class="mb-1 flex items-center text-xl font-bold text-dark">
+            <CalendarIcon class="mr-2 h-6 w-6 text-primary" />
+            Cronograma
           </h2>
         </div>
         <div class="card-body">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="p-4 bg-blue-50 rounded-lg border border-blue-200">
-              <div class="flex items-center space-x-3 mb-2">
-                <CalendarIcon class="h-5 w-5 text-blue-600" />
-                <dt class="text-sm font-semibold text-blue-700">Fecha de Inicio</dt>
+          <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div class="rounded-lg border border-primary/20 bg-primary/5 p-4">
+              <div class="mb-2 flex items-center">
+                <CalendarIcon class="mr-2 h-5 w-5 text-primary" />
+                <dt class="text-sm font-semibold text-primary">Fecha de Inicio</dt>
               </div>
-              <dd class="text-base font-semibold text-blue-900">{{ formatDate(oferta.fecha_inicio) }}</dd>
-              <dd class="text-sm text-blue-700 mt-1">
-                <ClockIcon class="h-4 w-4 inline mr-1" />
+              <dd class="text-base font-semibold text-dark">{{ formatDate(oferta.fecha_inicio) }}</dd>
+              <dd class="mt-1 text-sm text-body-color">
                 {{ oferta.hora_inicio }}
               </dd>
             </div>
-            <div class="p-4 bg-orange-50 rounded-lg border border-orange-200">
-              <div class="flex items-center space-x-3 mb-2">
-                <CalendarIcon class="h-5 w-5 text-orange-600" />
+            <div class="rounded-lg border border-orange-200 bg-orange-50 p-4">
+              <div class="mb-2 flex items-center">
+                <CalendarIcon class="mr-2 h-5 w-5 text-orange-600" />
                 <dt class="text-sm font-semibold text-orange-700">Fecha de Cierre</dt>
               </div>
               <dd class="text-base font-semibold text-orange-900">{{ formatDate(oferta.fecha_cierre) }}</dd>
-              <dd class="text-sm text-orange-700 mt-1">
-                <ClockIcon class="h-4 w-4 inline mr-1" />
+              <dd class="mt-1 text-sm text-orange-700">
                 {{ oferta.hora_cierre }}
               </dd>
             </div>
-            <div class="md:col-span-2 p-4 bg-gray-50 rounded-lg border border-gray-200">
-              <div class="flex items-center space-x-2 mb-2">
-                <InformationCircleIcon class="h-5 w-5 text-gray-600" />
-                <dt class="text-sm font-semibold text-gray-700">Fecha y Hora Completa de Inicio</dt>
+            <div class="rounded-lg border border-gray-3 bg-gray-1 p-4 md:col-span-2">
+              <div class="mb-2 flex items-center">
+                <InformationCircleIcon class="mr-2 h-5 w-5 text-body-color" />
+                <dt class="text-sm font-semibold text-dark">Fecha y Hora Completa de Inicio</dt>
               </div>
-              <dd class="text-base text-gray-900">{{ formatDateTime(oferta.fecha_inicio, oferta.hora_inicio) }}</dd>
+              <dd class="text-base text-dark">{{ formatDateTime(oferta.fecha_inicio, oferta.hora_inicio) }}</dd>
             </div>
-            <div class="md:col-span-2 p-4 bg-gray-50 rounded-lg border border-gray-200">
-              <div class="flex items-center space-x-2 mb-2">
-                <InformationCircleIcon class="h-5 w-5 text-gray-600" />
-                <dt class="text-sm font-semibold text-gray-700">Fecha y Hora Completa de Cierre</dt>
+            <div class="rounded-lg border border-gray-3 bg-gray-1 p-4 md:col-span-2">
+              <div class="mb-2 flex items-center">
+                <InformationCircleIcon class="mr-2 h-5 w-5 text-body-color" />
+                <dt class="text-sm font-semibold text-dark">Fecha y Hora Completa de Cierre</dt>
               </div>
-              <dd class="text-base text-gray-900">{{ formatDateTime(oferta.fecha_cierre, oferta.hora_cierre) }}</dd>
+              <dd class="text-base text-dark">{{ formatDateTime(oferta.fecha_cierre, oferta.hora_cierre) }}</dd>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Documentos -->
+      <!-- Documentos TailGrids Style -->
       <div class="card">
         <div class="card-header">
           <div class="flex items-center justify-between">
-            <h2 class="text-xl font-bold text-gray-900 flex items-center space-x-2">
-              <DocumentIcon class="h-6 w-6 text-blue-600" />
-              <span>Documentos Adjuntos</span>
+            <h2 class="mb-1 flex items-center text-xl font-bold text-dark">
+              <DocumentIcon class="mr-2 h-6 w-6 text-primary" />
+              Documentos Adjuntos
             </h2>
             <span class="badge badge-info">{{ documentos.length }} documento(s)</span>
           </div>
         </div>
         <div class="card-body">
-          <div v-if="documentos.length === 0" class="text-center py-12">
-            <div class="inline-flex items-center justify-center w-16 h-16 bg-gray-100 rounded-full mb-4">
-              <DocumentIcon class="h-8 w-8 text-gray-400" />
+          <div v-if="documentos.length === 0" class="py-12 text-center">
+            <div class="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-gray-2">
+              <DocumentIcon class="h-8 w-8 text-gray-5" />
             </div>
-            <p class="text-gray-600 font-medium">No hay documentos cargados</p>
+            <p class="font-medium text-body-color">No hay documentos cargados</p>
           </div>
-          <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div v-else class="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div
               v-for="documento in documentos"
               :key="documento.id"
-              class="p-4 border-2 border-gray-200 rounded-xl hover:border-blue-300 hover:shadow-md transition-all duration-200"
+              class="rounded-lg border-2 border-gray-3 p-4 transition-all hover:border-primary hover:shadow-md"
             >
               <div class="flex items-start justify-between">
                 <div class="flex-1">
-                  <div class="flex items-center space-x-3 mb-2">
-                    <div class="flex-shrink-0">
-                      <div class="flex items-center justify-center w-10 h-10 bg-blue-100 rounded-lg">
-                        <DocumentIcon class="h-6 w-6 text-blue-600" />
+                  <div class="mb-2 flex items-center">
+                    <div class="mr-3 flex-shrink-0">
+                      <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
+                        <DocumentIcon class="h-6 w-6 text-primary" />
                       </div>
                     </div>
-                    <div class="flex-1 min-w-0">
-                      <h3 class="text-base font-semibold text-gray-900 truncate">{{ documento.titulo }}</h3>
-                      <p v-if="documento.descripcion" class="text-sm text-gray-600 mt-1 line-clamp-2">
+                    <div class="min-w-0 flex-1">
+                      <h3 class="truncate text-base font-semibold text-dark">{{ documento.titulo }}</h3>
+                      <p v-if="documento.descripcion" class="mt-1 line-clamp-2 text-sm text-body-color">
                         {{ documento.descripcion }}
                       </p>
                     </div>
                   </div>
-                  <div class="flex items-center space-x-4 mt-3 text-xs text-gray-500">
-                    <span class="flex items-center space-x-1">
-                      <CalendarIcon class="h-4 w-4" />
+                  <div class="mt-3 flex items-center text-xs text-body-color">
+                    <span class="flex items-center">
+                      <CalendarIcon class="mr-1 h-4 w-4" />
                       <span>{{ formatDate(documento.creado_en) }}</span>
                     </span>
                   </div>
@@ -308,9 +306,9 @@
                 <a
                   :href="getDocumentUrl(documento.archivo)"
                   target="_blank"
-                  class="ml-4 flex-shrink-0 btn-primary text-sm py-2 px-4 flex items-center space-x-2"
+                  class="btn-primary ml-4 flex flex-shrink-0 items-center px-4 py-2 text-sm"
                 >
-                  <ArrowDownTrayIcon class="h-4 w-4" />
+                  <ArrowDownTrayIcon class="mr-2 h-4 w-4" />
                   <span>Descargar</span>
                 </a>
               </div>
@@ -319,27 +317,27 @@
         </div>
       </div>
 
-      <!-- Información de Auditoría -->
+      <!-- Información de Auditoría TailGrids Style -->
       <div class="card">
         <div class="card-header">
-          <h2 class="text-xl font-bold text-gray-900 flex items-center space-x-2">
-            <ClockIcon class="h-6 w-6 text-blue-600" />
-            <span>Información de Auditoría</span>
+          <h2 class="mb-1 flex items-center text-xl font-bold text-dark">
+            <ClockIcon class="mr-2 h-6 w-6 text-primary" />
+            Información de Auditoría
           </h2>
         </div>
         <div class="card-body">
-          <dl class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <dl class="grid grid-cols-1 gap-6 md:grid-cols-2">
             <div>
-              <dt class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Creado en</dt>
-              <dd class="text-base text-gray-900 flex items-center space-x-2">
-                <CalendarIcon class="h-5 w-5 text-gray-400" />
+              <dt class="mb-2 text-sm font-semibold uppercase tracking-wide text-body-color">Creado en</dt>
+              <dd class="flex items-center text-base text-dark">
+                <CalendarIcon class="mr-2 h-5 w-5 text-gray-5" />
                 <span>{{ formatDate(oferta.creado_en) }}</span>
               </dd>
             </div>
             <div>
-              <dt class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Actualizado en</dt>
-              <dd class="text-base text-gray-900 flex items-center space-x-2">
-                <CalendarIcon class="h-5 w-5 text-gray-400" />
+              <dt class="mb-2 text-sm font-semibold uppercase tracking-wide text-body-color">Actualizado en</dt>
+              <dd class="flex items-center text-base text-dark">
+                <CalendarIcon class="mr-2 h-5 w-5 text-gray-5" />
                 <span>{{ formatDate(oferta.actualizado_en) }}</span>
               </dd>
             </div>
